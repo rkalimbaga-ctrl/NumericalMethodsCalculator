@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerical Methods & Matrix Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- math.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.1/math.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Numerical Methods & Matrix Calculator</h1>
+        <div class="tabs">
+            <button class="tabbtn active" id="rootTabBtn" onclick="showTab('root')">Root Finding Methods</button>
+            <button class="tabbtn" id="matrixTabBtn" onclick="showTab('matrix')">Matrix Calculator</button>
+        </div>
+
+        <!-- Root Finding Methods Tab -->
+        <section id="rootTab" class="tab-content" style="display: block;">
+            <div class="assignment-note">
+                <b>Required outputs:</b> root approximation, iteration table, and graph for each method.
+            </div>
+            <form id="rootForm">
+                <div class="input-group">
+                    <label>f(x):</label>
+                    <input type="text" id="functionInput" value="x^3 - x - 2" required placeholder="e.g. x^3 - x - 2">
+                </div>
+                <div class="input-group" id="gFunctionGroup" style="display: none;">
+                    <label>g(x):</label>
+                    <input type="text" id="gFunctionInput" placeholder="e.g. exp(-x)">
+                </div>
+                <div class="input-group">
+                    <label>Initial Guesses / Interval:
+                        <span class="input-tip" id="guessDescription"></span>
+                    </label>
+                    <input type="text" id="guessInput" value="1, 2" required placeholder="e.g. 1,2">
+                </div>
+                <div class="input-group">
+                    <label>Tolerance:</label>
+                    <input type="number" id="toleranceInput" value="0.0001" step="any" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Max Iterations:</label>
+                    <input type="number" id="maxIterInput" value="50" min="1">
+                </div>
+                <div class="input-group">
+                    <label>Method:</label>
+                    <select id="methodSelect" onchange="updateGuessDescription()">
+                        <option value="incremental">Incremental Search</option>
+                        <option value="bisection">Bisection</option>
+                        <option value="regulafalsi">Regula Falsi (False Position)</option>
+                        <!-- <option value="fixedpoint">Simple Fixed-Point Iteration</option> -->
+                        <option value="newtonraphson">Newton-Raphson</option>
+                        <option value="secant">Secant</option>
+                    </select>
+                </div>
+                <button type="submit">Solve</button>
+            </form>
+                <div id="rootResult"></div>
+                <div id="compareTable"></div>
+                <div class="chart-panel">
+                    <h2>Function Graph</h2>
+                    <canvas id="functionChart"></canvas>
+                </div>
+        </section>
+
+        <!-- Matrix Calculator Tab -->
+        <section id="matrixTab" class="tab-content" style="display: none;">
+            <form id="matrixForm">
+                <div class="input-group">
+                    <label>Matrix A:</label>
+                    <textarea id="matrixAInput" rows="4" required placeholder="e.g. 1 2 3&#10;4 5 6"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Matrix B: <span id="matrixB-tip">(for applicable operations)</span></label>
+                    <textarea id="matrixBInput" rows="4" placeholder="e.g. 7 8 9&#10;10 11 12"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Operation:</label>
+                    <select id="matrixOperationSelect" onchange="updateMatrixInputVisibility()">
+                        <option value="addition">Addition (A+B)</option>
+                        <option value="multiplication">Multiplication (A×B)</option>
+                        <option value="adjoint">Adjoint (A)</option>
+                        <option value="inverse">Inverse (A)</option>
+                        <option value="determinant">Determinant (A)</option>
+                        <option value="power">Power (A^n)</option>
+                        <option value="equations">Equations Solver</option>
+                        <option value="transpose">Transpose (Aᵗ)</option>
+                    </select>
+                </div>
+                <div class="input-group" id="matrixPowerGroup" style="display: none;">
+                    <label>Power (n):</label>
+                    <input type="number" id="matrixPowerInput" value="2">
+                </div>
+                <div class="input-group" id="equationSolverGroup" style="display: none;">
+                    <label>Equations:</label>
+                    <textarea id="equationInput" rows="5" placeholder="e.g. 2x + 3 = 7&#10;x^2 = 9&#10;sin(x) = 0&#10;x + y = 10&#10;x - y = 2"></textarea>
+                </div>
+                <button type="submit">Compute</button>
+            </form>
+            <div id="matrixResult"></div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

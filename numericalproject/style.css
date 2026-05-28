@@ -1,0 +1,276 @@
+/* Reset and font */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f8fd;
+    color: #333;
+}
+.container {
+    max-width: 900px;
+    margin: 24px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08), 0 0px 4px rgba(0,0,0,0.05);
+    padding: 36px 28px;
+}
+h1 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+.tabbtn {
+    background: #ecf1f8;
+    border: none;
+    color: #444;
+    padding: 15px 28px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    margin-right: 2px;
+    font-size: 1.08em;
+    transition: 0.2s;
+}
+.tabbtn.active {
+    background: #3f51b5;
+    color: #fff;
+    box-shadow: 0 4px 10px -2px #3f51b530;
+}
+
+.tab-content {
+    margin-top: 0px;
+}
+
+.assignment-note {
+    margin: 0 0 20px 0;
+    padding: 10px 12px;
+    border: 1px solid #d6e0f2;
+    border-radius: 6px;
+    background: #f7faff;
+    color: #31405d;
+}
+
+/* Forms */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px 36px;
+    margin-bottom: 20px;
+    align-items: flex-end;
+}
+.input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 220px;
+    min-width: 220px;
+}
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    padding: 8px 10px;
+    border: 1px solid #b9bfd15e;
+    border-radius: 6px;
+    font-size: 1em;
+    margin-top: 5px;
+    background: #f9fafc;
+    outline: none;
+    resize: none;
+}
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    background: #fff;
+    border: 1.5px solid #3f51b5a0;
+}
+button[type="submit"] {
+    padding: 12px 30px;
+    border: none;
+    background: #3f51b5;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 1.1em;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(63, 81, 181, 0.09);
+    transition: 0.18s;
+}
+button[type="submit"]:hover {
+    background: #334296;
+}
+
+.input-tip {
+    color: #4a58a1;
+    font-size: 0.93em;
+    margin-left: 6px;
+}
+
+.chart-panel {
+    margin: 30px 0 0 0;
+}
+
+.chart-panel h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.2em;
+    text-align: left;
+}
+
+#functionChart {
+    margin: 0;
+    max-width: 100%;
+    width: 100%;
+    height: 340px !important;
+    background: #fff;
+    border: 1px solid #e2e6ee;
+    border-radius: 12px;
+    display: block;
+}
+
+#rootResult,
+#matrixResult {
+    margin: 28px 0 0 0;
+}
+
+#rootResult {
+    overflow-x: auto;
+}
+
+.method-status {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #eef5ff;
+    border: 1px solid #c8d9f4;
+    color: #2f4775;
+}
+
+.method-status.warning {
+    background: #fff7ec;
+    border-color: #f0c98e;
+    color: #8a5a14;
+}
+
+.final-result span {
+    font-weight: 700;
+}
+
+.result-heading {
+    margin: 22px 0 8px 0;
+    font-size: 1.14em;
+    text-align: left;
+}
+
+/* Results tables */
+.result-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 16px;
+    font-size: 1em;
+    min-width: 680px;
+}
+.result-table th, .result-table td {
+    border: 1px solid #c8d2ee;
+    padding: 8px 12px;
+    text-align: center;
+}
+.result-table th {
+    background: #3f51b5;
+    color: #fff;
+    font-weight: 600;
+}
+.result-table tr:nth-child(even) {
+    background: #f2f6ff;
+}
+
+#compareTable {
+    margin: 30px 0 0 0;
+    overflow-x: auto;
+}
+
+.compare-table {
+    border-collapse: collapse;
+    margin-top: 8px;
+    width: 100%;
+    font-size: 0.96em;
+    background: #fcfdff;
+}
+
+.compare-table th, .compare-table td {
+    border: 1px solid #cce0ff;
+    padding: 8px 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.compare-table th {
+    background: #5e81ec;
+    color: #fff;
+    font-weight: 700;
+}
+
+.compare-table tr:nth-child(even) {
+    background: #f5f8ff;
+}
+
+/* Matrix */
+textarea {
+    font-family: monospace, "Consolas", sans-serif;
+    font-size: 1em;
+}
+#matrixB-tip {
+    color: #767c8c;
+    font-size: 0.97em;
+    font-weight: 400;
+}
+#equationSolverGroup {
+    flex: 1 1 100%;
+}
+#equationInput {
+    min-height: 120px;
+}
+@media (max-width: 700px) {
+    .container {
+        padding: 19px 3vw;
+    }
+    form {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+    }
+    .input-group {
+        min-width: 0;
+    }
+    #functionChart {
+        max-width: 100%;
+    }
+    #compareTable {
+    margin: 30px 0 0 0;
+    }
+    .compare-table {
+        border-collapse: collapse;
+        margin-top: 8px;
+        width: 100%;
+        font-size: 1em;
+        background: #fcfdff;
+    }
+    .compare-table th, .compare-table td {
+        border: 1px solid #cce0ff;
+        padding: 8px 10px;
+        text-align: center;
+        white-space: nowrap;
+    }
+    .compare-table th {
+        background: #5e81ec;
+        color: #fff;
+        font-weight: 700;
+    }
+    .compare-table tr:nth-child(even) {
+        background: #f5f8ff;
+    }
+}
